@@ -23,6 +23,24 @@
       </div>
     </div>
     <div id="unity-fullscreen-button" style="display: none;"></div>
+    <script>
+      window._YTGame_SaveData = function (data) {
+    try {
+        localStorage.setItem("SAVE_DATA", data ?? "");
+    } catch (error) {
+        console.error("YTGame SaveData error:", error);
+    }
+};
+
+window._YTGame_LoadData = function () {
+    try {
+        return localStorage.getItem("SAVE_DATA") || "";
+    } catch (error) {
+        console.error("YTGame LoadData error:", error);
+        return "";
+    }
+};
+    </script>
     <script nonce="zv57tAbdepJAsa0h5gaWTg">
       const hideFullScreenButton = true;
       const buildUrl = "Build";
